@@ -41,21 +41,6 @@
 
 ---
 
-## 📸 Project Screenshots
-
-Here are some screenshots demonstrating the application interface and its main functionalities.
-
-<!-- Replace these placeholders with your actual screenshots. -->
-
-| Main Interface | Image Processing |
-|:---:|:---:|
-| ![Main Interface](docs/images/main-interface.png) | ![Image Processing](docs/images/image-processing.png) |
-
-| Background Removal | Processing Results |
-|:---:|:---:|
-| ![Background Removal](docs/images/background-removal.png) | ![Processing Results](docs/images/results.png) |
-
----
 
 ## ✨ Key Features
 
