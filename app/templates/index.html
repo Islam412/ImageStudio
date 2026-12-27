@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImageStudio</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div><div class="eyebrow">LOCAL PRODUCT IMAGE WORKSHOP</div><h1>ImageStudio</h1>
+    <p>جهّز صور منتجاتك محليًا — بدون رفعها إلى أي خدمة خارجية.</p></div>
+    <div id="engineStatus" class="status">جاري فحص محرك إزالة الخلفية...</div>
+  </header>
+
+  <section class="panel">
+    <div class="drop" id="dropZone">
+      <input id="files" type="file" accept="image/*" multiple hidden>
+      <input id="folderFiles" type="file" accept="image/*" webkitdirectory directory multiple hidden>
+      <span class="uploadIcon">↑</span>
+      <strong>اسحب الصور أو فولدر كامل هنا</strong>
+      <small>JPG · PNG · WEBP · BMP · TIFF — حتى 50MB للصورة</small>
+      <div class="pickActions">
+        <button type="button" class="pickBtn" id="pickImages">اختيار صور</button>
+        <button type="button" class="pickBtn" id="pickFolder">اختيار فولدر</button>
+        <button type="button" class="pickBtn secondaryPick" id="clearFiles">مسح الاختيار</button>
+      </div>
+      <span id="fileSummary" class="fileSummary">لم يتم اختيار صور بعد</span>
+    </div>
+
+    <div class="options">
+      <div class="field">
+        <label for="background">الخلفية</label>
+        <select id="background">
+          <option value="white" selected>إزالة الخلفية + أبيض</option>
+          <option value="transparent">إزالة الخلفية + شفافة</option>
+          <option value="original">الاحتفاظ بالخلفية الأصلية</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="enhancement">تحسين / تكبير الصورة</label>
+        <select id="enhancement">
+          <option value="off">بدون تكبير</option>
+          <option value="2x">تكبير 2x وتحسين محلي</option>
+          <option value="4x">تكبير 4x وتحسين محلي</option>
+        </select>
+      </div>
+    </div>
+    <p class="note">تحسين 2x و4x الحالي يعتمد على معالجة محلية عالية الجودة، وليس موديل AI توليديًا. إزالة الخلفية تحتاج تثبيت موديل rembg مرة واحدة.</p>
+    <button id="processBtn" class="primary" disabled>ابدأ معالجة الصور</button>
+    <div id="progressWrap" class="progressWrap" hidden>
+      <div class="progressText"><span id="progressLabel">جاري المعالجة...</span><span id="progressPct">0%</span></div>
+      <div class="track"><div id="progressBar"></div></div>
+    </div>
+    <div class="activityPanel">
+      <div class="activityHead"><strong>سجل العمليات المباشر</strong><span>تحديث تلقائي</span></div>
+      <div id="activityLog" class="activityLog" aria-live="polite"><div class="activityItem info">في انتظار بدء المعالجة...</div></div>
+    </div>
+  </section>
+
+  <section id="resultsSection" class="results" hidden>
+    <div class="resultsHead"><div><h2>نتائج المعالجة</h2><p id="resultSummary"></p></div><button id="zipLink" class="downloadAll" type="button" hidden>تحميل الكل ZIP</button></div>
+    <div id="resultGrid" class="grid"></div>
+  </section>
+  <footer>ImageStudio v2 · معالجة محلية على جهازك</footer>
+</main>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
